@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Subject</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+
+        .card {
+            width: 380px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h1 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.6);
+            transition: 0.3s;
+        }
+
+        select:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        select:focus {
+            box-shadow: 0 0 5px #a8edea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Assign subject button is clicked</h1>
+        <h2>Assign Subject</h2>
+
+        <!-- ✅ FIXED FORM -->
+        <form method="POST" action="{{ url_for('assign_subject1') }}">
+
+            <select name="subject_id" required>
+                <option value="">Select Subject</option>
+                {% for s in subjects %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="teacher_id" required>
+                <option value="">Select Teacher</option>
+                {% for t in teachers %}
+                <option value="{{ t.id }}">
+                    {{ t.name }} ({{ t.department }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="department" required>
+                <option value="">Select Department</option>
+                {% for d in departments %}
+                <option value="{{ d }}">{{ d }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="year" required>
+                <option value="">Select Year</option>
+                {% for y in years %}
+                <option value="{{ y }}">{{ y }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Assign</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

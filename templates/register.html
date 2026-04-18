@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        /* Glassmorphism card */
+
+        .card {
+
+            width: 340px;
+            padding: 35px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            border-radius: 15px;
+
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+            color: white;
+
+            text-align: center;
+
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+
+            width: 100%;
+            padding: 12px;
+
+            margin: 10px 0;
+
+            border: none;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.2);
+
+            color: white;
+
+        }
+
+        input::placeholder {
+            color: #eee;
+        }
+
+        button {
+
+            width: 100%;
+            padding: 12px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: white;
+
+            color: #333;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2>Register</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="username" placeholder="Username" required>
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="password" id="password" placeholder="Password" required>
+
+            <select id="role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">Register</button>
+
+            <p>Have an Account?<a href="{{ url_for('login_page') }}">Login</a></p>
+
+        </form>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <script>
+
+        document.getElementById("registerForm").addEventListener("submit", async function (e) {
+
+            e.preventDefault()
+
+            let username = document.getElementById("username").value
+            let email = document.getElementById("email").value
+            let password = document.getElementById("password").value
+            let role = document.getElementById("role").value
+
+            let response = await fetch("/register", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    username: username,
+                    email: email,
+                    password: password,
+                    role: role
+                })
+
+            })
+
+            let data = await response.json();
+
+            // Show message always
+            document.getElementById("msg").innerText = data.message;
+
+            if (data.status === "success") {
+                // ✅ Only redirect on success
+                window.location.href = data.redirect;
+            }
+            else {
+                document.getElementById("msg").innerText = data.message;
+            }
+
+
+        })
+
+    </script>
+
+</body>
+
+</html>

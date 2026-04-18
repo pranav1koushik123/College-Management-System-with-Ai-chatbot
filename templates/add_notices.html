@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Notice</title>
+
+<style>
+body {
+    height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#a8edea,#fed6e3);
+    font-family: Arial;
+}
+
+.card {
+    width:350px;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+}
+
+input, textarea {
+    width:100%;
+    margin:10px 0;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#66a6ff;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Add Notice</h2>
+
+    <form method="POST">
+        <input type="text" name="title" placeholder="Title">
+        <textarea name="message" placeholder="Message"></textarea>
+        <button type="submit">Post Notice</button>
+    </form>
+</div>
+
+</body>
+</html>

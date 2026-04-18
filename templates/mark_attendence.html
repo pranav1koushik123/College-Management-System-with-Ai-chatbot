@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mark Attendance</title>
+
+<style>
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#a8edea,#fed6e3);
+font-family:Arial;
+margin:0;
+}
+
+.card{
+width:95%;
+max-width:950px;
+padding:25px;
+background:rgba(255,255,255,0.2);
+border-radius:15px;
+backdrop-filter:blur(12px);
+box-shadow:0 8px 32px rgba(0,0,0,0.2);
+}
+
+h2{text-align:center;}
+
+.top{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:15px;
+}
+
+select, input[type="date"]{
+padding:8px;
+border-radius:8px;
+border:none;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin:3px;
+}
+
+.load-btn{background:#6c63ff;color:white;}
+.present{background:#b5ead7;}
+.absent{background:#ffb7b2;}
+.all-present{background:#77dd77;}
+.all-absent{background:#ff6961;color:white;}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+th, td{
+padding:10px;
+text-align:center;
+}
+
+tr:nth-child(even){
+background:rgba(255,255,255,0.3);
+}
+
+.status{font-weight:bold;}
+.present-text{color:green;}
+.absent-text{color:red;}
+
+.submit-btn{
+width:100%;
+margin-top:15px;
+background:#6c63ff;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📅 Mark Attendance</h2>
+
+<!-- 🔹 Step 1: Select Subject + Date -->
+<form method="GET" action="/mark_attendance">
+
+<div class="top">
+
+    <!-- Subject Dropdown -->
+    <select name="subject_id" required>
+        <option value="">Select Subject</option>
+        {% for subject in subjects %}
+        <option value="{{ subject.id }}"
+            {% if subject.id|string == request.args.get('subject_id') %}selected{% endif %}>
+            {{ subject.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <!-- Date -->
+    <input type="date" name="date" value="{{ request.args.get('date') }}" required>
+
+    <button type="submit" class="load-btn">Load Students</button>
+
+</div>
+
+</form>
+
+<!-- 🔹 Step 2: Show Students ONLY if selected -->
+{% if students %}
+
+<form method="POST" action="/mark_attendance">
+
+<input type="hidden" name="subject_id" value="{{ request.args.get('subject_id') }}">
+<input type="hidden" name="date" value="{{ request.args.get('date') }}">
+
+<div>
+    <button type="button" class="all-present" onclick="markAll('present')">All Present</button>
+    <button type="button" class="all-absent" onclick="markAll('absent')">All Absent</button>
+</div>
+
+<table>
+<tr>
+    <th>Roll No</th>
+    <th>Student ID</th>
+    <th>Status</th>
+</tr>
+
+{% for student in students %}
+<tr>
+    <td>{{ student.roll_number }}</td>
+    <td>{{ student.id }}</td>
+
+    <td>
+        <input type="hidden" 
+               name="attendance_{{ student.id }}" 
+               id="input-{{ student.id }}" 
+               value="present">
+
+        <button type="button" onclick="setStatus({{ student.id }}, 'present')" class="present">Present</button>
+        <button type="button" onclick="setStatus({{ student.id }}, 'absent')" class="absent">Absent</button>
+
+        <span id="status-{{ student.id }}" class="status present-text">Present</span>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<button type="submit" class="submit-btn">Submit Attendance</button>
+
+</form>
+
+{% endif %}
+
+</div>
+
+<script>
+function setStatus(id, status){
+    let input = document.getElementById("input-"+id)
+    let text = document.getElementById("status-"+id)
+
+    if(!input || !text) return
+
+    input.value = status
+    text.innerText = status
+
+    text.className = "status " + (status === "present" ? "present-text" : "absent-text")
+}
+
+function markAll(status){
+    document.querySelectorAll('[id^="input-"]').forEach(input=>{
+        let id = input.id.split("-")[1]
+        setStatus(id, status)
+    })
+}
+</script>
+
+</body>
+</html>

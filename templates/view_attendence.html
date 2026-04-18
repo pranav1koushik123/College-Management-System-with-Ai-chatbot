@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #c3ecf7, #f5d0fe);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: rgba(30, 39, 46, 0.9);
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.3);
+            color: #2d3436;
+        }
+
+        tr {
+            transition: 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        td {
+            color: #2d3436;
+        }
+
+        /* Progress Bar */
+        .progress {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 20px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            line-height: 20px;
+        }
+
+        .low {
+            background: #ff7675;
+        }
+
+        .good {
+            background: #55efc4;
+        }
+
+        /* Empty State */
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Student Panel</h2>
+
+        <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('view_attendance') }}">View Attendance</a>
+        <a href="{{ url_for('view_marks') }}">View Marks</a>
+        <a href="{{ url_for('view_fees') }}">View Fees</a>
+        <a href="{{ url_for('notices') }}">Notices</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="title">📊 My Attendance</div>
+
+        <div class="glass-card">
+
+            {% if attendance %}
+            <table>
+                <tr>
+                    <th>Subject</th>
+                    <th>Total Classes</th>
+                    <th>Attended</th>
+                    <th>Attendance</th>
+                </tr>
+
+                {% for a in attendance %}
+                <tr>
+                    <td>{{ a.subject }}</td>
+                    <td>{{ a.total }}</td>
+                    <td>{{ a.present }}</td>
+
+                    <td>
+                        <div class="progress">
+                            <div class="progress-bar {% if a.percentage < 75 %}low{% else %}good{% endif %}"
+                                style="width: {{ a.percentage }}%">
+                                {{ a.percentage }}%
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% else %}
+            <div class="empty">No attendance data available</div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

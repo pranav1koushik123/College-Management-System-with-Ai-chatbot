@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+font-family:Arial;
+}
+
+.card{
+width:320px;
+padding:35px;
+background:rgba(255,255,255,0.1);
+border-radius:15px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.3);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+color:white;
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.2);
+color:white;
+}
+
+option{
+color:black;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+#msg{
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Login</h2>
+
+<form id="loginForm">
+
+<input type="text" id="username" placeholder="Username" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<input type="email" id="email" placeholder="@gmail.com" required>
+
+
+
+<button type="submit">Login</button>
+
+<p>Don't have an Account ? 
+<a href="{{ url_for('register_page') }}">Register</a>
+</p>
+
+</form>
+
+<p id="msg"></p>
+
+</div>
+
+<!-- ✅ JS goes here -->
+    <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(e){
+
+        e.preventDefault();
+
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+
+        let response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        let data = await response.json();
+
+        if (data.status === "success") {
+            window.location.href = data.redirect;  // ✅ redirect
+        } else {
+            document.getElementById("msg").innerText = data.message;
+        }
+
+    });
+    </script>
+
+</body>
+</html>

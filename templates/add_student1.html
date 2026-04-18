@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Student</title>
+
+<style>
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+font-family:Arial;
+}
+
+.card{
+width:360px;
+padding:30px;
+background:rgba(255,255,255,0.1);
+border-radius:15px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.3);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+color:white;
+text-align:center;
+}
+
+.step{ display:none; }
+.step.active{ display:block; }
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.2);
+color:white;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:8px;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.next{
+background:white;
+width:48%;
+}
+
+.prev{
+background:rgba(255,255,255,0.3);
+width:48%;
+color:white;
+}
+
+.buttons{
+display:flex;
+justify-content:space-between;
+}
+
+#msg{
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Add Student</h2>
+
+<form method="POST">
+
+<!-- STEP 1 -->
+<div class="step active">
+<h3>Login Info</h3>
+<input type="text" name="username" id="username" placeholder="Username" required>
+<input type="email" name="email" id="email" placeholder="Email" required>
+<input type="password" name="password" id="password" placeholder="Password" required>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+<h3>Academic Info</h3>
+<input type="text" name="roll" id="roll" placeholder="Roll Number" required>
+<input type="text" name="department" placeholder="Department">
+<input type="number" name="year" placeholder="Year">
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+<h3>Other Info</h3>
+<input type="text" name="phone" placeholder="Phone">
+</div>
+
+<div class="buttons">
+<button type="button" class="prev" onclick="prevStep()">Back</button>
+
+<!-- ✅ FINAL STEP SUBMIT BUTTON -->
+<button type="button" class="next" id="nextBtn" onclick="nextStep()">Next</button>
+</div>
+
+</form>
+
+<p id="msg">{{ msg }}</p>
+
+</div>
+
+<script>
+
+let step = 0
+let steps = document.querySelectorAll(".step")
+
+function showStep(i){
+steps.forEach((s,index)=>{
+s.classList.remove("active")
+if(index === i) s.classList.add("active")
+})
+
+nextBtn.innerText = (i === steps.length-1) ? "Submit" : "Next"
+}
+
+function nextStep(){
+
+// validation
+if(step === 0){
+if(!username.value || !email.value || !password.value){
+msg.innerText="Fill login details"
+return
+}
+}
+
+if(step === 1){
+if(!roll.value){
+msg.innerText="Enter roll number"
+return
+}
+}
+
+msg.innerText=""
+
+if(step < steps.length-1){
+step++
+showStep(step)
+}else{
+document.querySelector("form").submit()  // ✅ NORMAL SUBMIT
+}
+}
+
+function prevStep(){
+if(step > 0){
+step--
+showStep(step)
+}
+}
+
+</script>
+
+</body>
+</html>

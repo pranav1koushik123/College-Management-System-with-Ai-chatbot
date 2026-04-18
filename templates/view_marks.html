@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Marks</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #c3ecf7, #f5d0fe);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: rgba(30, 39, 46, 0.9);
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            margin: 10px 0;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            backdrop-filter: blur(15px);
+            background: rgba(255,255,255,0.25);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        /* Filter */
+        .filter-box {
+            margin-bottom: 20px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(255,255,255,0.3);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Progress */
+        .progress {
+            background: rgba(255,255,255,0.4);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 20px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+            line-height: 20px;
+        }
+
+        .low {
+            background: #ff7675;
+        }
+
+        .good {
+            background: #55efc4;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Student Panel</h2>
+
+    <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('view_attendance') }}">View Attendance</a>
+    <a href="{{ url_for('view_marks') }}">View Marks</a>
+    <a href="{{ url_for('view_fees') }}">View Fees</a>
+    <a href="{{ url_for('notices') }}">Notices</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="title">📊 My Marks</div>
+
+    <div class="glass-card">
+
+        <!-- Filter -->
+        <div class="filter-box">
+            <form method="GET">
+                <select name="exam_type" onchange="this.form.submit()">
+                    <option value="All">All Exams</option>
+
+                    <option value="Internal" {% if selected_filter == "Internal" %}selected{% endif %}>
+                        Internal
+                    </option>
+
+                    <option value="Mid" {% if selected_filter == "Mid" %}selected{% endif %}>
+                        Mid
+                    </option>
+
+                    <option value="Final" {% if selected_filter == "Final" %}selected{% endif %}>
+                        Final
+                    </option>
+                </select>
+            </form>
+        </div>
+
+        <!-- Table -->
+        {% if marks %}
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Exam</th>
+                <th>Marks</th>
+                <th>Max Marks</th>
+                <th>Performance</th>
+            </tr>
+
+            {% for m in marks %}
+            <tr>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.exam_type }}</td>
+                <td>{{ m.marks }}</td>
+                <td>{{ m.max_marks }}</td>
+
+                <td>
+                    <div class="progress">
+                        <div class="progress-bar {% if m.percentage < 40 %}low{% else %}good{% endif %}"
+                             style="width: {{ m.percentage }}%">
+                            {{ m.percentage }}%
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% else %}
+        <div class="empty">No marks available</div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

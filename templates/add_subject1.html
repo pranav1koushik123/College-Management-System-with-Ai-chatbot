@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Subject</title>
+
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+
+        /* 🌈 Pastel gradient background */
+        background: linear-gradient(135deg, #c7d2fe, #fbcfe8, #bae6fd);
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 85%;
+        padding: 30px;
+    }
+
+    /* ✨ Glass Card */
+    .card {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 20px;
+
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    /* ✏️ Inputs */
+    input, select {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+
+        border: none;
+        border-radius: 10px;
+
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(5px);
+
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+        background: rgba(255, 255, 255, 0.9);
+        transform: scale(1.02);
+    }
+
+    /* 🔘 Button */
+    button {
+        padding: 12px 18px;
+        background: linear-gradient(135deg, #60a5fa, #a78bfa);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* 📊 Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    th {
+        background: rgba(255, 255, 255, 0.4);
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    tr:hover td {
+        background: rgba(255, 255, 255, 0.4);
+        transition: 0.3s;
+    }
+</style>
+        
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ADD SUBJECT -->
+    <div class="card">
+        <h2>Add Subject</h2>
+
+        <form method="POST">
+
+            <input type="text" name="name" placeholder="Subject Name" required>
+
+            <input type="text" name="department" placeholder="Department">
+
+            <!-- 🔥 Teacher Dropdown -->
+            <select name="teacher_id" required>
+                <option value="">Select Teacher</option>
+
+                {% for t in teachers %}
+                    <option value="{{ t.id }}">
+                        {{ t.name }} (ID: {{ t.id }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Add Subject</button>
+        </form>
+    </div>
+
+    <!-- SUBJECT TABLE -->
+    <div class="card">
+        <h2>All Subjects</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Teacher ID</th>
+            </tr>
+
+            {% for s in subjects %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.teacher_id }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

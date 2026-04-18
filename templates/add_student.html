@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+
+    <style>
+        /* 🌞 Light Theme (Default) */
+        :root {
+            --bg: linear-gradient(135deg, #dbeafe, #fce7f3, #dcfce7);
+            --card: rgba(255, 255, 255, 0.25);
+            --text: #333;
+            --table-bg: rgba(255,255,255,0.2);
+            --table-head: rgba(255,255,255,0.4);
+            --btn: #93c5fd;
+        }
+
+        /* 🌙 Dark Theme */
+        body.dark {
+            --bg: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+            --card: rgba(0, 0, 0, 0.4);
+            --text: #f1f5f9;
+            --table-bg: rgba(255,255,255,0.05);
+            --table-head: rgba(255,255,255,0.1);
+            --btn: #38bdf8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* 🧊 Container */
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 20px;
+            background: var(--card);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: var(--btn);
+            text-decoration: none;
+            color: black;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-left: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--table-head);
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            background: var(--table-bg);
+        }
+
+        tr:hover td {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+    
+
+<div class="container">
+
+    <div class="header">
+        <h2>🎓 Student Records</h2>
+
+        <div>
+            <!-- 🌙 Toggle Button -->
+            <button onclick="toggleTheme()" class="btn">🌙 / ☀️</button>
+
+            <!-- ➕ Add Student -->
+            <a href="{{ url_for('add_student1') }}" class="btn">
+                ➕ Add Student
+            </a>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Roll No</th>
+                <th>Department</th>
+                <th>Year</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.roll_number }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.year }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+    function toggleTheme() {
+        document.body.classList.toggle("dark")
+
+        // Save preference
+        if (document.body.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark")
+        } else {
+            localStorage.setItem("theme", "light")
+        }
+    }
+
+    // Load saved theme
+    window.onload = () => {
+        let theme = localStorage.getItem("theme")
+        if (theme === "dark") {
+            document.body.classList.add("dark")
+        }
+    }
+</script>
+
+</body>
+</html>

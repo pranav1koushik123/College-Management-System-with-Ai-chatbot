@@ -1,0 +1,145 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Subjects</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding-top: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #00c6ff;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #0094cc;
+        }
+
+        .table-card {
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .delete-btn {
+            background: #ff4d4d;
+            padding: 6px 10px;
+            border-radius: 5px;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #cc0000;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h2>Assigned Subjects</h2>
+         <a href="{{ url_for('assign_subject1') }} "class="btn">
+            + Assign Subject
+        </a>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Teacher</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+
+            {% if assignments %}
+                {% for a in assignments %}
+                <tr>
+                    <td>{{ a.subject }}</td>
+                    <td>{{ a.teacher }}</td>
+                    <td>{{ a.department }}</td>
+                    <td>{{ a.year }}</td>
+                    <td>
+                        <button class="delete-btn">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No assignments yet
+                    </td>
+                </tr>
+            {% endif %}
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
