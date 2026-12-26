@@ -72,3 +72,16 @@ http://127.0.0.1:5000/
 Developing this project strengthened my understanding of Python backend development using Flask.
 I gained hands-on experience in building dynamic web applications, handling HTTP requests, processing HTML forms, rendering templates, managing user sessions, implementing role-based authorization, and performing database operations using MySQL.
 Most importantly, I learned how to translate real-world requirements into application logic, enforce access restrictions, maintain data integrity, and build a structured server-side web application.
+
+<img width="1600" height="809" alt="WhatsApp Image 2026-12-26 at 11 14 04 AM" src="https://github.com/user-attachments/assets/c520d069-e761-4254-9470-306de4a99a26" />
+
+<img width="1600" height="812" alt="WhatsApp Image 2026-12-26 at 11 14 04 AM (1)" src="https://github.com/user-attachments/assets/9d8eb61e-3866-4547-a99f-cc092f28988d" />
+
+<img width="1600" height="807" alt="WhatsApp Image 2026-12-26 at 11 14 05 AM" src="https://github.com/user-attachments/assets/95ec9cff-3af3-43b1-bebe-9d67188584d3" />
+
+<img width="1600" height="812" alt="WhatsApp Image 2026-12-26 at 11 14 05 AM (1)" src="https://github.com/user-attachments/assets/e2cc74c7-a313-4acf-921f-1d491253afbb" />
+
+
+
+
+<img width="1600" height="775" alt="WhatsApp Image 2026-12-26 at 11 14 06 AM" src="https://github.com/user-attachments/assets/e54f95f8-63b4-421c-b702-1f84ef7e0030" />
